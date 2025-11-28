@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expedição de Processos de Pedidos - Completo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+    .header {
+      background: linear-gradient(135deg, #21808d 0%, #1a6873 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    .header p { font-size: 1.05rem; opacity: 0.9; }
+    .toolbar {
+      background: white;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 8px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      padding: 10px 15px;
+      border: 2px solid #21808d;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #21808d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn:hover { background: #1a6873; transform: translateY(-2px); }
+    .btn-secondary {
+      background: #e68161;
+      color: white;
+    }
+    .btn-secondary:hover { background: #d46b4a; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav-sections {
+      display: flex;
+      gap: 10px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-sections a {
+      padding: 8px 16px;
+      background: white;
+      color: #21808d;
+      text-decoration: none;
+      border: 2px solid #21808d;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-sections a:hover {
+      background: #21808d;
+      color: white;
+    }
+    .section {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: none;
+    }
+    .section.active { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .section h2 {
+      color: #21808d;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #e68161;
+      padding-bottom: 10px;
+    }
+    .section h3 {
+      color: #333;
+      font-size: 1.3rem;
+      margin-top: 25px;
+      margin-bottom: 15px;
+    }
+    .section h4 {
+      color: #21808d;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .section p {
+      margin-bottom: 15px;
+      color: #555;
+      text-align: justify;
+    }
+    .section ul, .section ol {
+      margin: 15px 0 15px 30px;
+      color: #555;
+    }
+    .section li {
+      margin-bottom: 12px;
+      line-height: 1.8;
+    }
+    .box-destaque {
+      background: linear-gradient(135deg, rgba(33,128,141,0.08) 0%, rgba(230,129,97,0.05) 100%);
+      border-left: 5px solid #21808d;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+    .box-destaque strong {
+      color: #21808d;
+    }
+    .case-study {
+      background: linear-gradient(135deg, rgba(45,181,95,0.08) 0%, rgba(33,128,141,0.08) 100%);
+      border-left: 5px solid #2db55f;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+    .case-study strong {
+      color: #2db55f;
+    }
+    .badge {
+      display: inline-block;
+      background: #21808d;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-right: 8px;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: white;
+      border: 1px solid #ddd;
+      overflow-x: auto;
+      display: block;
+    }
+    table th {
+      background: #21808d;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95rem;
+    }
+    table tr:hover { background: #f9f9f9; }
+    .collapse-btn {
+      background: white;
+      border: 2px solid #ddd;
+      color: #21808d;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 15px 0;
+      width: 100%;
+      text-align: left;
+      transition: all 0.3s;
+    }
+    .collapse-btn:hover {
+      background: #f0f0f0;
+      border-color: #21808d;
+    }
+    .collapse-btn.open {
+      background: #21808d;
+      color: white;
+    }
+    .collapse-content {
+      display: none;
+      animation: slideDown 0.3s ease-out;
+    }
+    .collapse-content.show { display: block; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .references {
+      background: linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(230,129,97,0.08) 100%);
+      border: 2px solid #f59e0b;
+      padding: 25px;
+      border-radius: 8px;
+      margin-top: 40px;
+    }
+    .references h3 { color: #f59e0b; margin-bottom: 15px; }
+    .references ul { margin-left: 20px; }
+    .references li { margin-bottom: 8px; font-size: 0.95rem; }
+    .btn-topo {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #21808d;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(33,128,141,0.3);
+      transition: all 0.3s;
+      z-index: 999;
+    }
+    .btn-topo:hover { background: #1a6873; transform: scale(1.1); }
+    .btn-topo.show { display: flex; }
+    .hidden { display: none !important; }
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #21808d;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+    .warning-box {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.6rem; }
+      .section { padding: 20px; }
+      .toolbar { flex-direction: column; }
+      .search-box { width: 100%; }
+      table { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📦 Expedição de Processos de Pedidos</h1>
+    <p>Fundamentos Completos, Operações Detalhadas e Boas Práticas em Logística Moderna</p>
+  </div>
+
+  <div class="container">
+    <div class="toolbar">
+      <input type="text" class="search-box" id="searchBox" placeholder="🔍 Digite para buscar conteúdo...">
+      <button class="btn" onclick="imprimirPagina()">🖨 Imprimir</button>
+      <button class="btn btn-secondary" onclick="alternarTema()">🌙 Tema</button>
+    </div>
+
+    <div class="nav-sections">
+      <a onclick="mostrarSecao('sec1')">1. Processos</a>
+      <a onclick="mostrarSecao('sec2')">2. Documentação</a>
+      <a onclick="mostrarSecao('sec3')">3. Expedição</a>
+      <a onclick="mostrarSecao('sec4')">4. Conferência</a>
+      <a onclick="mostrarSecao('refs')">Referências</a>
+    </div>
+
+    <!-- SEÇÃO 1: PROCESSOS DE EXPEDIÇÃO -->
+    <div id="sec1" class="section active">
+      <h2>1. PROCESSOS DE EXPEDIÇÃO</h2>
+
+      <h3>1.1 Definição, Conceitos e Importância Estratégica</h3>
+      <p><strong>Expedição</strong> é a etapa operacional da logística que organiza, prepara, documenta e movimenta mercadorias desde a origem (centro de distribuição, fábrica, armazém ou fornecedor) até o cliente final ou ponto de entrega. Representa a última milha interna antes do transporte, sendo absolutamente fundamental para garantir a qualidade do serviço, reduzir custos operacionais, atender prazos comprometidos e manter a satisfação do cliente.</p>
+
+      <p>Na perspectiva da cadeia de suprimentos moderna, a expedição é muito mais que simplesmente "enviar produtos". É um processo integrado que envolve coordenação com sistemas WMS (Warehouse Management System), TMS (Transportation Management System), ERP (Enterprise Resource Planning) e sistemas de rastreamento em tempo real. Uma expedição bem executada reduz custos, aumenta a velocidade, melhora a acurácia e fortalece o relacionamento com clientes.</p>
+
+      <div class="box-destaque">
+        <strong>🎯 OBJETIVOS PRINCIPAIS DA EXPEDIÇÃO:</strong>
+        <ul style="margin-top: 10px;">
+          <li>✓ <strong>Velocidade:</strong> Processar pedidos rapidamente, reduzindo lead time</li>
+          <li>✓ <strong>Precisão:</strong> Zero erros na separação, quantidade e identificação de produtos</li>
+          <li>✓ <strong>Segurança:</strong> Proteger mercadoria contra avarias, furtos e danos</li>
+          <li>✓ <strong>Conformidade Fiscal:</strong> Gerar documentação completa e conforme legislação</li>
+          <li>✓ <strong>Economia:</strong> Otimizar custos de mão-de-obra, embalagem, transporte</li>
+          <li>✓ <strong>Rastreabilidade:</strong> Proporcionar visibilidade total do pedido do início ao fim</li>
+          <li>✓ <strong>Satisfação do Cliente:</strong> Cumprir prazos, entregar produtos íntegros, comunicar proativamente</li>
+          <li>✓ <strong>Sustentabilidade:</strong> Reduzir emissões de carbono, otimizar rotas, usar embalagens ecológicas</li>
+        </ul>
+      </div>
+
+      <h3>1.2 Etapas Principais do Processo de Expedição</h3>
+      <p>O processo de expedição segue uma sequência lógica e integrada de atividades que garantem que o pedido correto, com a quantidade exata, em embalagem apropriada e documentação completa, chegue ao cliente no prazo prometido e em perfeito estado.</p>
+
+      <table>
+        <tr>
+          <th>ETAPA</th>
+          <th>DESCRIÇÃO DETALHADA</th>
+          <th>RESPONSÁVEIS</th>
+          <th>TEMPO MÉDIO</th>
+        </tr>
+        <tr>
+          <td><strong>1. Recebimento</strong></td>
+          <td>Pedido entra no sistema, validação de estoque, alocação</td>
+          <td>WMS, Gerente Pedidos</td>
+          <td>5-10 min</td>
+        </tr>
+        <tr>
+          <td><strong>2. Separação</strong></td>
+          <td>Coleta dos itens do pedido no armazém, identificação</td>
+          <td>Separador, Pick Leader</td>
+          <td>15-30 min</td>
+        </tr>
+        <tr>
+          <td><strong>3. Conferência Prévia</strong></td>
+          <td>Verificação de quantidade, qualidade, código correto</td>
+          <td>Conferente</td>
+          <td>8-12 min</td>
+        </tr>
+        <tr>
+          <td><strong>4. Embalagem</strong></td>
+          <td>Seleção de embalagem, proteção, etiquetagem</td>
+          <td>Embalador</td>
+          <td>10-15 min</td>
+        </tr>
+        <tr>
+          <td><strong>5. Documentação</strong></td>
+          <td>Geração de NF-e, CT-e, romaneio, documentos específicos</td>
+          <td>Analista Fiscal</td>
+          <td>5-8 min</td>
+        </tr>
+        <tr>
+          <td><strong>6. Carregamento</strong></td>
+          <td>Disposição no veículo, amarração, conferência final</td>
+          <td>Carregador, Supervisor</td>
+          <td>20-30 min</td>
+        </tr>
+        <tr>
+          <td><strong>7. Despacho</strong></td>
+          <td>Registros finais, liberação, saída do veículo</td>
+          <td>Supervisor, Operador</td>
+          <td>5 min</td>
+        </tr>
+      </table>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 1.2.1 FLUXO DETALHADO DO PROCESSO PADRÃO DE EXPEDIÇÃO</button>
+      <div class="collapse-content">
+        <p>O processo padrão de expedição é aplicado a pedidos convencionais em centros de distribuição, onde o produto permanece em estoque até ser separado para envio. Este é o modelo mais comum utilizado por varejistas, distribuidoras e e-commerce.</p>
+
+        <h4>📋 FASE 1: RECEBIMENTO E PROCESSAMENTO DO PEDIDO</h4>
+        <ul>
+          <li><strong>Entrada no WMS:</strong> Pedido é inserido no sistema (manualmente ou via integração EDI/API com e-commerce)</li>
+          <li><strong>Validação de Estoque:</strong> Sistema verifica automaticamente se há quantidade suficiente de cada item</li>
+          <li><strong>Alocação de Localização:</strong> Sistema identifica em que "bins" ou endereços do armazém cada item está localizado</li>
+          <li><strong>Priorização:</strong> Pedidos são ordenados conforme regras (data de entrega, urgência, tipo cliente VIP, tamanho do pedido)</li>
+          <li><strong>Geração de Etiquetas:</strong> Sistema imprime etiqueta com código de rastreamento, endereço cliente, barcode</li>
+          <li><strong>Comunicação ao Cliente:</strong> Sistema envia e-mail ao cliente informando que pedido foi recebido e está em processamento</li>
+        </ul>
+
+        <h4>📦 FASE 2: SEPARAÇÃO (PICKING)</h4>
+        <p>A separação é o processo de coleta dos itens no armazém. Existem diferentes estratégias:</p>
+        <ul>
+          <li><strong>Pick by Item/Order:</strong> Um separador coleta TODOS os itens de um único pedido antes de ir para o próximo. Mais simples, bom para operações pequenas.</li>
+          <li><strong>Pick by Wave:</strong> Agrupa vários pedidos por rota/região e o separador coleta os mesmos itens para múltiplos pedidos em uma única viagem. Mais eficiente para centros grandes.</li>
+          <li><strong>Pick by Zone:</strong> Armazém é dividido em zonas. Cada separador é responsável por sua zona, coletando itens de vários pedidos. Melhor para operações com muitos pedidos.</li>
+          <li><strong>Batch Picking:</strong> Combina wave e zone. Minimiza movimento de pessoal.</li>
+        </ul>
+        <p>Após coleta, cada item é identificado com código de barras ou etiqueta RFID para conferência posterior.</p>
+
+        <h4>✓ FASE 3: CONFERÊNCIA PRÉVIA</h4>
+        <p>Conferência prévia é crítica para evitar erros que chegariam ao cliente:</p>
+        <ul>
+          <li><strong>Conferência Documental:</strong> Conferente compara lista de separação com produtos coletados. Verifica se quantidade e SKU estão corretos.</li>
+          <li><strong>Conferência Física:</strong> Inspeção visual dos produtos para identificar avarias, defeitos ou danos.</li>
+          <li><strong>Verificação de Lote/Validade:</strong> Para alimentos, medicamentos e perecíveis, confirma que lote e data de validade estão ok (FIFO).</li>
+          <li><strong>Verificação de Especificações:</strong> Cor, tamanho, modelo correspondem ao pedido?</li>
+          <li><strong>Registro de Divergências:</strong> Qualquer problema é registrado no WMS. Pedido é bloqueado até resolução.</li>
+        </ul>
+
+        <h4>📦 FASE 4: EMBALAGEM E PROTEÇÃO</h4>
+        <p>Embalagem apropriada reduz danos durante transporte e influencia satisfação do cliente:</p>
+        <ul>
+          <li><strong>Seleção de Embalagem:</strong> Caixa, envelope de ar, saco, container - conforme tamanho/peso/tipo produto</li>
+          <li><strong>Preenchimento de Vazios:</strong> Papel amassado, isopor, ar (air pillows) - evita movimento interno durante transporte</li>
+          <li><strong>Proteção Especial para Frágeis:</strong> Dupla embalagem, papel bolha, espuma, cantoneiras de proteção para vidro/porcelana</li>
+          <li><strong>Proteção para Perecíveis:</strong> Caixa térmica, gel refrigerante, embalagem à vácuo</li>
+          <li><strong>Etiquetagem:</strong> Etiqueta com endereço cliente, barcode, código de rastreamento, instruções de manuseio</li>
+          <li><strong>Selagem:</strong> Fita adesiva reforçada, lacre, adesivo "FRÁGIL" se necessário</li>
+        </ul>
+
+        <h4>📄 FASE 5: DOCUMENTAÇÃO FISCAL E OPERACIONAL</h4>
+        <p>Documentação correta é essencial para legalidade e rastreabilidade:</p>
+        <ul>
+          <li><strong>Nota Fiscal Eletrônica (NF-e):</strong> Emitida ANTES do embarque. Contém dados fiscais (CFOP, impostos, NCM, etc)</li>
+          <li><strong>Conhecimento de Transporte (CT-e):</strong> Comprova contratação com transportadora. Informações de rota, volumes, pesos</li>
+          <li><strong>Romaneio:</strong> Lista interna de todos os volumes e itens da expedição. Facilita conferência no destino.</li>
+          <li><strong>Documentos Específicos:</strong> Se frágil, perecível ou controlado - certificados, licenças, autorizações conforme tipo carga</li>
+          <li><strong>Packing List:</strong> Se exportação - lista detalhada de conteúdo por volume, valores, NCM</li>
+        </ul>
+
+        <h4>🚚 FASE 6: CARREGAMENTO NO VEÍCULO</h4>
+        <p>Carregamento é a última oportunidade de revisar antes do cliente receber:</p>
+        <ul>
+          <li><strong>Conferência Final de Volumes:</strong> Verifica se quantidade de volumes confere com romaneio</li>
+          <li><strong>Disposição Otimizada:</strong> Produtos pesados embaixo, frágeis em cima. Distribuição de peso para não danificar piso do veículo.</li>
+          <li><strong>Amarração e Fixação:</strong> Cargas são presas com cintas para não deslizar durante trajeto. Técnicas de amarração conforme tipo produto.</li>
+          <li><strong>Proteção Adicional:</strong> Manta de proteção se necessário. Plástico para proteger de chuva.</li>
+          <li><strong>Fechamento e Lacre:</strong> Veículo é fechado e lacrado. Lacre de segurança indica se alguém abriu durante transporte.</li>
+          <li><strong>Briefing com Motorista:</strong> Supervisor passa instruções sobre rota, clientes, prazos, produtos especiais (frágil, perecível)</li>
+        </ul>
+
+        <h4>🚀 FASE 7: DESPACHO E MONITORAMENTO</h4>
+        <ul>
+          <li><strong>Registros de Saída:</strong> WMS registra que pedidos foram despachados. Hora e placa do veículo anotadas.</li>
+          <li><strong>Notificação ao Cliente:</strong> Cliente recebe e-mail/SMS informando que pedido saiu para entrega, com código rastreamento</li>
+          <li><strong>Integração com TMS:</strong> Transportadora recebe informações de rota via sistema. Rastreamento GPS ativado.</li>
+          <li><strong>Monitoramento:</strong> Equipe acompanha se entrega ocorreu conforme previsto. Alertas se houver atrasos.</li>
+          <li><strong>Pós-Entrega:</strong> Cliente confirma recebimento. Feedback coletado. Devoluções, se necessário, iniciadas.</li>
+        </ul>
+
+        <div class="info-box">
+          <strong>💡 Dica Profissional:</strong> Centros de distribuição modernos utilizam WMS com algoritmos de otimização que reduzem o tempo de separação em até 40% comparado a métodos manuais, gerando grande economia operacional.
+        </div>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 1.2.2 FLUXO CROSS DOCKING: PURO E FUTURO</button>
+      <div class="collapse-content">
+        <p><strong>Cross Docking</strong> é um modelo estratégico de operação logística que minimiza ou praticamente elimina a armazenagem intermediária. O produto entra e sai em poucas horas, reduzindo custos de estoque e acelerando entrega ao cliente final.</p>
+
+        <h4>🔄 CROSS DOCKING PURO</h4>
+        <p>Recebimento direto com despacho quase imediato (até 2 horas após chegada):</p>
+        <ul>
+          <li><strong>Dinâmica:</strong> Caminhão chega da fábrica/fornecedor → produtos são descarregados → imediatamente recarregados em outro veículo → saem para cliente</li>
+          <li><strong>Estoque:</strong> Praticamente ZERO. Não há armazenagem significativa.</li>
+          <li><strong>Aplicações Ideais:</strong> Frutas frescas, pão, leite fresco, jornais, flores, chocolate (produtos de muito alta rotatividade)</li>
+          <li><strong>Benefícios Financeiros:</strong> Reduz custos de armazenagem em até 40%. Elimina obsolescência. Melhora fluxo de caixa.</li>
+          <li><strong>Desafios:</strong> Requer sincronização PERFEITA entre fornecedor, distribuidor e cliente. Prazos muito rígidos. Pouca margem para erro.</li>
+        </ul>
+
+        <h4>🔄 CROSS DOCKING FUTURO (COM BUFFER)</h4>
+        <p>Pequeno buffer de estoque (4-8 horas de permanência) para permitir flexibilidade:</p>
+        <ul>
+          <li><strong>Dinâmica:</strong> Caminhão chega → produtos são descarregados → armazenagem temporária (poucas horas) → reembarque para cliente</li>
+          <li><strong>Vantagem vs. Puro:</strong> Permite consolidação de múltiplos fornecedores em uma única carga. Quebra de pallets. Ajustes de quantidade.</li>
+          <li><strong>Aplicações:</strong> Produtos eletrônicos, alimentos preparados, itens com demanda previsível</li>
+          <li><strong>Flexibilidade:</strong> Menos rígido que puro. Absorve variações de demanda do cliente.</li>
+          <li><strong>Economia:</strong> Redução de lead time entre 25-35%. Custos intermediários (entre puro e armazenagem convencional).</li>
+        </ul>
+
+        <div class="case-study">
+          <strong>📊 CASE: MERCADO LIVRE</strong><br>
+          Mercado Livre expandiu hubs de cross docking em São Paulo, implementando sistema automatizado que consolida pedidos de 50+ fornecedores em cargas completas para entregas 1-day. Resultado: redução de <strong>32% no tempo de entrega</strong> e economia de R$ 15 milhões/ano em custos de armazenagem (LogWeb, 2024).
+        </div>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 1.2.3 FLUXO ORDER FULFILLMENT: CICLO COMPLETO DO PEDIDO</button>
+      <div class="collapse-content">
+        <p>Order Fulfillment é a visão integradora de TODA a jornada do pedido, desde sua captura inicial até satisfação final do cliente. Envolve múltiplos sistemas, departamentos e pontos de contato.</p>
+
+        <h4>📊 FLUXO COMPLETO (10 ETAPAS)</h4>
+        <table>
+          <tr>
+            <th>#</th>
+            <th>ETAPA</th>
+            <th>DESCRIÇÃO</th>
+            <th>SISTEMAS</th>
+            <th>TEMPO</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Coleta do Pedido</td>
+            <td>Cliente compra via website, app, telefone ou vendedor</td>
+            <td>E-commerce, CRM, Call Center</td>
+            <td>Imediato</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Validação de Dados</td>
+            <td>Verifica se CPF/CNPJ cliente, endereço, dados cartão são válidos</td>
+            <td>ERP, Sistema Pagamento</td>
+            <td>2-3 min</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Processamento de Pagamento</td>
+            <td>Autoriza débito/crédito. Se cheque pré-datado, registra data.</td>
+            <td>Gateway Pagamento, Banco</td>
+            <td>1-2 min</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Reserva de Estoque</td>
+            <td>Sistema bloqueia quantidade para este pedido (não fica disponível p/ outro)</td>
+            <td>WMS, ERP</td>
+            <td>1 min</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Processamento Logístico</td>
+            <td>Verifica estoque, aloca endereço, calcula frete, define rota picking</td>
+            <td>WMS, TMS, Sistema Fiscal</td>
+            <td>5-10 min</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Picking e Consolidação</td>
+            <td>Separador coleta itens, confere, embala, etiqueta</td>
+            <td>WMS, Coletores RFID/Código Barras</td>
+            <td>20-40 min</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Documentação e Despacho</td>
+            <td>Gera NF-e, CT-e, romaneio. Registra saída no WMS.</td>
+            <td>Sistema Fiscal, WMS, SEFAZ</td>
+            <td>5-10 min</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Transporte</td>
+            <td>Transportadora coleta, viaja, rastreia em tempo real</td>
+            <td>TMS, GPS, App Rastreamento</td>
+            <td>Variável (1-7 dias)</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Entrega ao Cliente</td>
+            <td>Motorista entrega, coleta assinatura ou foto, confirma recebimento</td>
+            <td>App Móvel, CRM, Sistema Rastreamento</td>
+            <td>Variável</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Pós-Entrega e Feedback</td>
+            <td>Cliente recebe e-mail pedindo feedback. Abre canais de reclamação/devolução.</td>
+            <td>CRM, NPS, Sistema Devoluções</td>
+            <td>Contínuo</td>
+          </tr>
+        </table>
+
+        <h4>🎯 KPI DO ORDER FULFILLMENT</h4>
+        <ul>
+          <li><strong>Perfect Order Rate:</strong> % de pedidos que chegam corretos, no prazo e sem danos. Meta: >99%</li>
+          <li><strong>Lead Time:</strong> Tempo médio do pedido até entrega. Meta: conforme SLA acordado</li>
+          <li><strong>First Pass Yield:</strong> % de pedidos sem erros (não precisa reprocessar). Meta: >99.5%</li>
+          <li><strong>Taxa de Erro:</strong> Erros por 1.000 pedidos (quantidade errada, item errado, etc). Meta: <1</li>
+          <li><strong>Disponibilidade de Estoque:</strong> % de itens disponíveis quando pedido é feito. Meta: >95%</li>
+          <li><strong>Custo por Pedido:</strong> Custo operacional total de expedição. Meta: reduzir ano a ano.</li>
+        </ul>
+
+        <p><span class="badge">Referência:</span> CNAD - Gestão de Pedidos; Novaes, A.G. (2020); SENAI</p>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 2: DOCUMENTAÇÃO -->
+    <div id="sec2" class="section">
+      <h2>2. DOCUMENTAÇÃO DE EXPEDIÇÃO</h2>
+
+      <p>A documentação é absolutamente fundamental para legalidade, rastreabilidade, conformidade fiscal e operacional da expedição. Cada documento tem função específica e é regulado por órgãos governamentais distintos. Erros documentais resultam em multas, retenção de carga, e impossibilidade de recebimento pelo cliente.</p>
+
+      <h3>2.1 Tipos de Documentação - Matriz Comparativa</h3>
+
+      <table>
+        <tr>
+          <th>DOCUMENTO</th>
+          <th>TIPO</th>
+          <th>OBRIGATORIEDADE</th>
+          <th>ÓRGÃO REGULADOR</th>
+          <th>BASE LEGAL</th>
+          <th>FUNÇÃO PRINCIPAL</th>
+        </tr>
+        <tr>
+          <td><strong>Nota Fiscal (NF-e)</strong></td>
+          <td>Fiscal</td>
+          <td>✓ OBRIGATÓRIA</td>
+          <td>Receita Federal</td>
+          <td>Lei 12.865/2013</td>
+          <td>Formalizar venda, controlar impostos, rastreabilidade fiscal</td>
+        </tr>
+        <tr>
+          <td><strong>Conhecimento de Frete (CT-e)</strong></td>
+          <td>Transporte</td>
+          <td>✓ OBRIGATÓRIA</td>
+          <td>ANTT / Receita Federal</td>
+          <td>Lei 12.865/2013</td>
+          <td>Comprovar contratação transporte, definir responsabilidades</td>
+        </tr>
+        <tr>
+          <td><strong>Manifesto de Documento Fiscal (MDF-e)</strong></td>
+          <td>Transporte</td>
+          <td>✓ Se carga > 25 ton</td>
+          <td>ANTT / Receita Federal</td>
+          <td>Resolução ANTT 5.847/2019</td>
+          <td>Agrupa múltiplos CT-es em um manifesto único</td>
+        </tr>
+        <tr>
+          <td><strong>Romaneio</strong></td>
+          <td>Operacional</td>
+          <td>✗ Recomendado</td>
+          <td>Empresa</td>
+          <td>Boas práticas</td>
+          <td>Facilitar conferência destino, auditoria interna, rastreamento</td>
+        </tr>
+        <tr>
+          <td><strong>Packing List</strong></td>
+          <td>Operacional</td>
+          <td>✗ Obrigatória se exportação</td>
+          <td>Empresa / Alfândega</td>
+          <td>Legislação Alfandegária</td>
+          <td>Descrever conteúdo volumes, facilitar desembaraço</td>
+        </tr>
+        <tr>
+          <td><strong>Documentos Específicos</strong></td>
+          <td>Especializado</td>
+          <td>✓ Conforme tipo carga</td>
+          <td>ANVISA, IBAMA, etc</td>
+          <td>Várias</td>
+          <td>Comprovar conformidade regulatória para produto específico</td>
+        </tr>
+      </table>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 2.1.1 NOTA FISCAL ELETRÔNICA (NF-e) - DETALHADO</button>
+      <div class="collapse-content">
+        <p><strong>Nota Fiscal Eletrônica (NF-e)</strong> é o documento digital que formaliza a transferência de propriedade da mercadoria entre empresa vendedora (remetente) e empresa/pessoa compradora (destinatário). Serve como prova fiscal perante a Receita Federal e é obrigatória desde 2008 para maioria das operações.</p>
+
+        <h4>📌 TIPOS DE NOTA FISCAL</h4>
+        <ul>
+          <li><strong>NF-e (Nota Fiscal Eletrônica):</strong> Transações de mercadorias em geral B2B (empresa para empresa) e B2C (empresa para consumidor). Obrigatória desde 2008. Emitida no ambiente de homologação (testes) e depois produção (real). Assinada digitalmente com certificado ICP-Brasil.</li>
+          <li><strong>NFS-e (NF de Serviços Eletrônica):</strong> Prestação de serviços. Emitida em plataforma específica de cada município. Gerida pela prefeitura, não Receita Federal. Aplicável a serviços de consultoria, manutenção, limpeza, etc.</li>
+          <li><strong>NFCe (Nota Fiscal do Consumidor Eletrônica):</strong> Vendas no varejo de contado (supermercado, farmácia, loja física). Documento simplificado, impressão em papel térmico, código QR. Voltada para consumidor final.</li>
+          <li><strong>NFe-SN (Simples Nacional):</strong> Pequenas empresas no regime Simples Nacional. Emitida em plataforma SN da Receita. Simplifica cálculos de impostos.</li>
+        </ul>
+
+        <h4>✓ INFORMAÇÕES OBRIGATÓRIAS NA NF-e</h4>
+        <ul>
+          <li>Série e número sequencial único (ex: série 001, número 000001)</li>
+          <li>Data e hora de emissão (precisão de hora exigida)</li>
+          <li>CFOP - Código Fiscal de Operação e Prestação (ex: 5102 = venda, 6102 = devolução)</li>
+          <li>Identificação COMPLETA do remetente (razão social, CNPJ, endereço, inscrição estadual)</li>
+          <li>Identificação COMPLETA do destinatário (razão social/nome, CNPJ/CPF, endereço)</li>
+          <li>Descrição detalhada de cada produto (nome, código interno, EAN/barcode, NCM)</li>
+          <li>Quantidade de cada produto e unidade de medida (caixa, unidade, kg, etc)</li>
+          <li>Valor unitário e valor total de cada produto</li>
+          <li>Valor total de descontos (se houver)</li>
+          <li>Cálculo de impostos: ICMS (Imposto sobre Circulação de Mercadorias), IPI (Imposto sobre Produtos Industrializados), PIS (Programa de Integração Social), COFINS (Contribuição para Financiamento da Seguridade Social)</li>
+          <li>Valor total da nota (somatória de mercadorias + impostos)</li>
+          <li>Observações/Informações complementares</li>
+          <li>Forma de pagamento (dinheiro, cheque, cartão, crediário)</li>
+          <li>Assinatura digital do responsável (certificado ICP-Brasil)</li>
+        </ul>
+
+        <h4>📅 PRAZOS E PROCEDIMENTOS</h4>
+        <ul>
+          <li><strong>Emissão:</strong> ANTES do embarque da mercadoria. Não é permitido emitir NF-e após saída da carga.</li>
+          <li><strong>Envio à SEFAZ:</strong> Sincronização em tempo real. SEFAZ retorna protocolo de autorização (número sequencial da autorização).</li>
+          <li><strong>Transmissão:</strong> Normalmente feita pelo software da empresa conectado com Receita Federal. Se sistema cair, empresa pode operar em CONTINGÊNCIA por até 7 dias emitindo NF-e em contingência.</li>
+          <li><strong>Impressão DANFE:</strong> DANFE (Documento Auxiliar da Nota Fiscal Eletrônica) é impresso em papel A4. Serve como comprovante físico até autorização ser recebida. Contém código de barras e código QR.</li>
+          <li><strong>Arquivo e Guarda:</strong> Mínimo de 10 ANOS para fins de auditoria fiscal, requerimento de autoridade, etc</li>
+          <li><strong>Cancelamento:</strong> Se necessário, pode ser cancelada dentro de 30 dias com autorização. Gera NF-e de cancelamento.</li>
+        </ul>
+
+        <div class="warning-box">
+          <strong>⚠️ ATENÇÃO:</strong> Emitir NF-e com dados incorretos é crime fiscal. Multa de até 150% do valor da mercadoria + processo administrativo. NF-e com CFOP errado pode resultar em retenção de carga alfandegária.
+        </div>
+
+        <p><span class="badge">Base Legal:</span> Lei 12.865/2013; Decreto 7.979/2013; Portarias RFB atualizadas</p>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 2.1.2 CONHECIMENTO DE FRETE (CT-e / MDF-e) - DETALHADO</button>
+      <div class="collapse-content">
+        <p><strong>Conhecimento de Frete Eletrônico (CT-e)</strong> é o comprovante legal da contratação do serviço de transporte de mercadorias entre remetente (quem envia), transportadora (quem leva) e destinatário (quem recebe). Define direitos e obrigações de cada parte.</p>
+
+        <h4>🚚 TIPOS DE CONHECIMENTO</h4>
+        <ul>
+          <li><strong>CT-e (Conhecimento de Transporte Eletrônico):</strong> Transporte rodoviário puro. Um CT-e por veículo/rota. Emitido pela transportadora antes de sair do pátio. Obrigatório desde 2008.</li>
+          <li><strong>MDF-e (Manifesto de Documento Fiscal Eletrônico):</strong> Agrupa múltiplos CT-es ou NF-es em um único manifesto quando veículo leva carga de múltiplos remetentes. Obrigatório se carga > 25 toneladas ou > certos requisitos. Emitido pela transportadora.</li>
+          <li><strong>CT-e Modelo 27 (Complementação):</strong> Complementa informações de outro CT-e.</li>
+          <li><strong>Conhecimento Marítimo / Bill of Lading (B/L):</strong> Transporte marítimo internacional. Regulado por convenções internacionais.</li>
+          <li><strong>Conhecimento Aéreo / AWB (Air Way Bill):</strong> Transporte aéreo. Regulado pela IATA (International Air Transport Association).</li>
+        </ul>
+
+        <h4>📋 INFORMAÇÕES ESSENCIAIS NO CT-e</h4>
+        <ul>
+          <li>Série e número único sequencial</li>
+          <li>Data e hora de emissão</li>
+          <li>CNPJ e nome da transportadora responsável</li>
+          <li>RNTRC (Registro Nacional de Transportador Rodoviário de Carga) - número de inscrição</li>
+          <li>Placa do veículo (ex: ABC-1234) e número de eixos</li>
+          <li>Rota COMPLETA: origem (cidade/estado), destino, paradas intermediárias</li>
+          <li>Tipo de carga (ex: mercadoria geral, mudança, construção)</li>
+          <li>Quantidade de volumes (caixas, pallets, etc)</li>
+          <li>Peso total bruto da carga (kg)</li>
+          <li>Valor total da carga (para seguro)</li>
+          <li>Valor do frete (serviço de transporte) e descontos</li>
+          <li>Data prevista de entrega</li>
+          <li>Dados do remetente (quem envia) e destinatário (quem recebe)</li>
+          <li>Observações especiais (FRÁGIL, PERECÍVEL, NÃO VIRAR, PROTEGER DE UMIDADE, etc)</li>
+          <li>Assinatura digital da transportadora</li>
+        </ul>
+
+        <h4>⚖️ RESPONSABILIDADES</h4>
+        <ul>
+          <li><strong>Transportadora:</strong> Responsável integral pela integridade da carga durante o transporte até entrega. Obrigada a manter seguro. Responde por avarias, perdas, atrasos.</li>
+          <li><strong>Remetente (Expedidor):</strong> Garante conformidade documental, embalagem apropriada para tipo produto, veracidade de informações (peso, valor, descrição). Se dados falsos, responde pelo erro.</li>
+          <li><strong>Destinatário (Recebedor):</strong> Obrigado a conferir carga no recebimento. Qualquer divergência deve ser anotada no CT-e. Se não anotar, assume que recebeu conforme descrito.</li>
+        </ul>
+
+        <p><span class="badge">Base Legal:</span> Lei 12.865/2013; Resoluções ANTT 5.847/2019; CONTRAN 780/2019</p>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 2.1.3 ROMANEIO - USO OPERACIONAL</button>
+      <div class="collapse-content">
+        <p><strong>Romaneio</strong> é uma lista interna da empresa (não é obrigatória por lei, mas é prática recomendada) que descreve detalhadamente todos os volumes e itens que compõem uma expedição. Facilita conferência no recebimento e suporta auditoria.</p>
+
+        <h4>📋 ESTRUTURA TÍPICA</h4>
+        <ul>
+          <li>Número único do pedido/embarque (ex: PED-001234)</li>
+          <li>Data e hora de emissão do romaneio</li>
+          <li>Empresa remetente (razão social, CNPJ)</li>
+          <li>Cliente/Destinatário COMPLETO (razão social, CNPJ/CPF, endereço, cidade, CEP)</li>
+          <li>Contato (telefone, e-mail) para contato em caso de divergência</li>
+          <li>Quantidade TOTAL de volumes (caixas, pallets, sacos, etc)</li>
+          <li>Peso total da carga em kg</li>
+          <li>Dimensões aproximadas (comprimento x largura x altura em m)</li>
+          <li>Transportadora contratada e placa do veículo (se preenchido)</li>
+          <li>LISTA DETALHADA item-por-item com: SKU/Código, Descrição do produto, Quantidade, Peso unitário, Peso total, Observações</li>
+          <li>Total RESUMIDO: quantidade total de itens, peso total</li>
+          <li>Nome e assinatura de quem conferiu/preparou (Conferente)</li>
+          <li>Data/hora da conferência</li>
+          <li>Observações especiais (ex: "FRÁGIL - proteger com bolha", "PERECÍVEL - usar dentro de 5 dias")</li>
+        </ul>
+
+        <h4>🎯 FUNÇÕES DO ROMANEIO</h4>
+        <ul>
+          <li>✓ <strong>Facilita Conferência Detalhada:</strong> Cliente recebe romaneio, confere todos os itens conforme lista</li>
+          <li>✓ <strong>Prova Interna de Entrega:</strong> Quando assinado pelo cliente, comprova que todos os itens foram entregues</li>
+          <li>✓ <strong>Suporte para Auditoria:</strong> Equipe interna pode rastrear erros de picking (qual operador embalou, quando, qual item faltou)</li>
+          <li>✓ <strong>Rastreamento Granular:</strong> Se cliente reclama que falta 1 caixa, romaneio mostra exatamente qual era. Facilita rastreamento.</li>
+          <li>✓ <strong>Resolução de Divergências:</strong> Se cliente reclama, romaneio é prova do que foi enviado. Facilita negociação.</li>
+        </ul>
+
+        <h4>📊 EXEMPLO PRÁTICO</h4>
+        <p style="font-size: 0.9rem; background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: monospace;">
+          ROMANEIO Nº: PED-045678 | Data: 28/11/2025 | Hora: 14:30<br>
+          ──────────────────────────────────────────────<br>
+          REMETENTE: XYZ Comércio LTDA | CNPJ: 12.345.678/0001-99<br>
+          DESTINATÁRIO: ABC Loja | CNPJ: 98.765.432/0001-11<br>
+          Rua dos Clientes, 999 | São Paulo, SP | CEP: 01234-567<br>
+          ──────────────────────────────────────────────<br>
+          VOLUMES: 5 caixas | PESO TOTAL: 28,5 kg<br>
+          ──────────────────────────────────────────────<br>
+          SKU | DESCRIÇÃO | QTD | PESO/UN | PESO TOTAL<br>
+          A001 | Camiseta Azul G | 20 | 0,5kg | 10,0 kg<br>
+          B002 | Calça Preta P | 15 | 0,8kg | 12,0 kg<br>
+          C003 | Meias Brancas | 50 | 0,08kg | 4,0 kg<br>
+          D004 | Bolsa Pequena | 5 | 0,5kg | 2,5 kg<br>
+          ──────────────────────────────────────────────<br>
+          TOTAL: 90 peças | 28,5 kg<br>
+          Conferente: João Silva | Hora: 14:30 | Data: 28/11/2025
+        </p>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 2.1.4 DOCUMENTOS ESPECÍFICOS POR TIPO DE CARGA</button>
+      <div class="collapse-content">
+        <p>Dependendo da natureza, origem, destino e classificação da mercadoria, há documentação adicional OBRIGATÓRIA para comprovar conformidade com regulamentações específicas.</p>
+
+        <h4>🥤 PRODUTOS FRÁGEIS (Vidro, Porcelana, Louça, Eletrônicos)</h4>
+        <ul>
+          <li>✓ <strong>Declaração de Conteúdo:</strong> Documento da empresa descrevendo que contém produto frágil</li>
+          <li>✓ <strong>Etiquetas de "FRÁGIL":</strong> Obrigatórias nos 4 lados da caixa. Cor vermelha, letras brancas, no mínimo 11cm x 11cm</li>
+          <li>✓ <strong>Comprovação de Embalagem:</strong> Laudo técnico ou certificado atestando que embalagem resiste ao transporte. Pode ser memo interno ou certificado fornecedor.</li>
+          <li>✓ <strong>Fotos de Unitização:</strong> Para valores altos (>R$ 50.000), recomenda-se fotos mostrando como foi embalado/amarrado</li>
+          <li>✓ <strong>Certificado de Seguro:</strong> Se valor alto, deve ter seguro contratado com transportadora. Apólice anexada.</li>
+        </ul>
+
+        <h4>🍎 PRODUTOS PERECÍVEIS (Alimentos Frescos, Flores, Medicamentos)</h4>
+        <ul>
+          <li>✓ <strong>Certificado de Temperatura:</strong> Lacrador registra temperaturas durante o transporte (ex: "Mantido entre 2-8°C")</li>
+          <li>✓ <strong>Laudo Sanitário:</strong> Emitido por MAPA (Ministério Agricultura Pecuária) ou vigilância sanitária municipal. Prova que produto passou por inspeção.</li>
+          <li>✓ <strong>Data de Validade Visível:</strong> Deve estar legível e fácil de ver. Se produto venceu, é crime transportar.</li>
+          <li>✓ <strong>Certificado de Congelamento:</strong> Para itens congelados, prova que foram congelados apropriadamente</li>
+          <li>✓ <strong>Certificado Fitossanitário:</strong> Para frutas, verduras e produtos vegetais destinados a exportação ou transporte entre estados. Emitido por MAPA.</li>
+          <li>✓ <strong>Guia de Trânsito Animal (GTA):</strong> Se animal vivo (frango, boi, etc). Obrigatória por lei.</li>
+        </ul>
+
+        <h4>💊 PRODUTOS CONTROLADOS (Medicamentos, Eletrônicos com Rastreamento, Químicos)</h4>
+        <ul>
+          <li>✓ <strong>Autorização ANVISA:</strong> Para medicamentos, cosméticos, alimentos funcionais. Prova que foi aprovado pela ANVISA.</li>
+          <li>✓ <strong>Autorização Polícia Federal:</strong> Eletrônicos com GPS, sistemas de rastreamento. PF autoriza ou não o transporte.</li>
+          <li>✓ <strong>Certificado de Origem:</strong> Para componentes importados. Prova de onde veio.</li>
+          <li>✓ <strong>Registro Ambiental:</strong> Para produtos químicos, agrotóxicos, defensivos. Prova que foi registrado junto órgão ambiental.</li>
+          <li>✓ <strong>FISPQ (Ficha de Informações de Segurança de Produto Químico):</strong> Para produtos químicos. Lista perigos, formas de manejo seguro, primeiros socorros.</li>
+          <li>✓ <strong>Lacre Oficial:</strong> De órgão regulador (ANVISA, PF, IBAMA, etc) que foi inspecionado e aprovado.</li>
+        </ul>
+
+        <h4>✈️ OPERAÇÕES DE EXPORTAÇÃO</h4>
+        <ul>
+          <li>✓ <strong>Certificado de Origem:</strong> Documento oficial comprovando que produto é originário do Brasil. Solicitado pelo país importador.</li>
+          <li>✓ <strong>Declaração de Exportação (DE):</strong> Arquivo fiscal junto à Receita Federal. Prova que produto saiu do Brasil.</li>
+          <li>✓ <strong>Certificado Fitossanitário:</strong> Se produto agrícola. País importador exige prova de que não tem pragas/doenças.</li>
+          <li>✓ <strong>Documentos Bancários:</strong> Se venda com crédito: Carta de Crédito confirmada pelo banco do importador, comprovante de segurado internacional.</li>
+          <li>✓ <strong>Conformidade com Incoterms:</strong> FOB (Free On Board), CIF (Cost, Insurance and Freight), etc. Cada termo define quem paga frete, seguro, etc.</li>
+          <li>✓ <strong>Certificados de Análise:</strong> Se exigido pelo importador. Laboratório certifica qualidade (teor de proteína, pureza, etc).</li>
+        </ul>
+
+        <div class="info-box">
+          <strong>💡 Dica:</strong> Órgãos reguladores: ANVISA (medicamentos), Polícia Federal (eletrônicos com rastreamento), MAPA (alimentos, animais), IBAMA (produtos florestais, animais silvestres), Receita Federal (impostos, fiscalização geral).
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 3: EXPEDIÇÃO DE CARGA -->
+    <div id="sec3" class="section">
+      <h2>3. EXPEDIÇÃO DE CARGA - PREPARAÇÃO E OTIMIZAÇÃO</h2>
+
+      <h3>3.1 Consolidação de Carga - Estratégia de Agrupamento</h3>
+      <p><strong>Consolidação de Carga</strong> é o agrupamento estratégico e planejado de produtos, pedidos menores e volumes para formar cargas completas ou otimizadas para transporte. Esta prática reduz significativamente custos unitários de frete, aumenta eficiência operacional e melhora a sustentabilidade (menos viagens = menos emissões CO2).</p>
+
+      <div class="box-destaque">
+        <strong>💡 BENEFÍCIOS FINANCEIROS E OPERACIONAIS:</strong>
+        <ul style="margin-top: 10px;">
+          <li>✓ Redução de <strong>30-50% nos custos de frete por unidade</strong> (economia proporcional de escala)</li>
+          <li>✓ Melhor <strong>aproveitamento de espaço</strong> no veículo (meta: ≥85%)</li>
+          <li>✓ Diminuição de <strong>emissões de carbono por produto</strong> (sustentabilidade)</li>
+          <li>✓ Redução de <strong>múltiplos despachos desnecessários</strong> (consolidar 10 pedidos em 1 envio)</li>
+          <li>✓ Melhora na <strong>velocidade e confiabilidade de entrega</strong> (menos paradas)</li>
+          <li>✓ Otimização de <strong>recursos humanos em doca</strong> (menos atividades administrativas)</li>
+          <li>✓ Redução de <strong>avarias em transporte</strong> (cargas consolidadas melhor organizadas)</li>
+        </ul>
+      </div>
+
+      <h4>📊 EXEMPLO DE CONSOLIDAÇÃO</h4>
+      <p style="background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 15px 0;">
+        <strong>SEM CONSOLIDAÇÃO:</strong> 5 pedidos para mesma região = 5 fretes separados = R$ 200 x 5 = R$ 1.000<br>
+        <strong>COM CONSOLIDAÇÃO:</strong> 5 pedidos agrupados em 1 carga = 1 frete = R$ 250 (custo unitário: R$ 50/pedido) = R$ 250<br>
+        <strong>ECONOMIA:</strong> R$ 750 (75% de redução!)
+      </p>
+
+      <h3>3.2 Preparação de Cargas - Etapas Detalhadas</h3>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 3.2.1 COMPOSIÇÃO DE CARGA - CRITÉRIOS E PLANEJAMENTO</button>
+      <div class="collapse-content">
+        <p>Composição de carga é o planejamento estratégico que define quais produtos, quantidades, pesos e especificações serão agrupados em uma carga única para otimizar entrega, segurança e custos.</p>
+
+        <h4>🎯 CRITÉRIOS PRINCIPAIS DE AGRUPAMENTO</h4>
+        <ul>
+          <li><strong>Compatibilidade de Produtos:</strong> NÃO misturar incompatíveis. Ex: alimentos frescos NÃO vão com produtos químicos (odor, contaminação). Medicamentos NÃO vão com bebidas alcoólicas (alguns medicamentos são proibidos em mesmo container). Flores NÃO vão com queijos (etileno das flores estraga queijo).</li>
+
+          <li><strong>Peso e Dimensão:</strong> Distribuição equilibrada para não sobrecarregar eixos traseiros do veículo (pode danificar piso) ou dianteiros (afeta dirigibilidade). Cálculo: peso total ÷ 2 = peso aproximado para frente/trás. Dimensões devem caber no veículo.</li>
+
+          <li><strong>Fragilidade:</strong> Produtos frágeis SEMPRE em áreas protegidas (topo da carga, não embaixo). Nunca colocar produto pesado sobre frágil. Ex: vidro no topo, eletrônicos embaixo com proteção.</li>
+
+          <li><strong>Temperatura:</strong> Produtos refrigerados NÃO compartilham espaço com quentes. Isopor térmico separa zonas. Ex: leite/queijo em zona fria, chocolate em zona normal (senão derrete).</li>
+
+          <li><strong>Rota de Entrega:</strong> Ordenar produtos por sequência de destinos. Produto que vai para primeira parada fica mais acessível (fundo do veículo). Último destino fica na frente. Facilita descarregamento progressivo.</li>
+
+          <li><strong>Cliente/Região:</strong> Agrupar pedidos do MESMO cliente ou MESMA região quando possível. Reduz paradas. Ex: se 3 clientes na região Sul, fazer 1 rota versus 3 rotas separadas.</li>
+
+          <li><strong>Urgência/Prazo:</strong> Itens com prazo curto recebem PRIORIDADE. Pedido com entrega D+1 (amanhã) sai hoje ANTES de pedido com entrega D+7. Garante cumprimento SLA.</li>
+
+          <li><strong>Tipo de Embalagem:</strong> Considerar se embalar em pallets, containers, caixas. Pallet padrão: 1,2m x 1,0m. Carga até 1.500kg. Múltiplos pallets empilhados respeitando altura limite do veículo.</li>
+        </ul>
+
+        <h4>📐 CÁLCULOS PRÁTICOS DE COMPOSIÇÃO</h4>
+        <table>
+          <tr>
+            <th>MÉTRICA</th>
+            <th>FÓRMULA</th>
+            <th>EXEMPLO</th>
+            <th>OBSERVAÇÃO</th>
+          </tr>
+          <tr>
+            <td>Peso Total</td>
+            <td>Σ(quantidade × peso unitário)</td>
+            <td>10 caixas × 2,5kg = 25kg</td>
+            <td>Não exceder capacidade veículo (ex: 5 tons caminhão 3/4)</td>
+          </tr>
+          <tr>
+            <td>Volume Total</td>
+            <td>Σ(comprimento × largura × altura de cada item)</td>
+            <td>5 caixas de 1m³ = 5m³</td>
+            <td>Veículo típico tem 12-28m³. Considerar vãos/vazios.</td>
+          </tr>
+          <tr>
+            <td>Densidade</td>
+            <td>Peso Total ÷ Volume Total</td>
+            <td>100kg ÷ 10m³ = 10kg/m³ (muito leve)</td>
+            <td>Se < 200kg/m³ = carga leve/volumosa. Se > = carga pesada</td>
+          </tr>
+          <tr>
+            <td>Aproveitamento de Espaço</td>
+            <td>(Volume Utilizado ÷ Volume Disponível) × 100</td>
+            <td>10m³ usados ÷ 15m³ disponível = 66% (ruim)</td>
+            <td>META: ≥ 85% para economicidade. < 70% = ineficiente</td>
+          </tr>
+        </table>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 3.2.2 PACKING LIST - DESCRIÇÃO DETALHADA DE CONTEÚDO</button>
+      <div class="collapse-content">
+        <p><strong>Packing List</strong> é uma lista detalhada que descreve completamente o conteúdo de cada volume ou embalagem dentro da carga. É ESPECIALMENTE IMPORTANTE em operações internacionais (exportação) onde alfândega precisa conferir.</p>
+
+        <h4>📝 INFORMAÇÕES INCLUÍDAS NA PACKING LIST</h4>
+        <ul>
+          <li>Número único do pedido/embarque (para rastreamento)</li>
+          <li>Data de emissão</li>
+          <li>Remetente (empresa que envia) COMPLETO</li>
+          <li>Destinatário (empresa/pessoa que recebe) COMPLETO</li>
+          <li>Descrição DETALHADA de cada item (não abreviar)</li>
+          <li>Quantidade exata de cada item</li>
+          <li>Peso líquido (só o produto) e peso bruto (com embalagem)</li>
+          <li>Dimensões de cada volume (L x C x A em cm ou m)</li>
+          <li>Número de série, lote ou modelo (se aplicável)</li>
+          <li>Valor unitário (para exportação e alfândega)</li>
+          <li>NCM - Nomenclatura de Mercadoria (código fiscal de cada produto)</li>
+          <li>País de origem do produto</li>
+          <li>Observações especiais (FRÁGIL, PERECÍVEL, PROTEGER DE UMIDADE, NÃO VIRAR, etc)</li>
+        </ul>
+
+        <h4>🌍 USO EM EXPORTAÇÃO</h4>
+        <p>Quando export, packing list é CRÍTICO para:</p>
+        <ul>
+          <li>✓ Desembaraço rápido em alfândega do país importador</li>
+          <li>✓ Conformidade com legislação do país destino</li>
+          <li>✓ Comprovação de conteúdo (segurador verifica se coincide com apólice)</li>
+          <li>✓ Auditoria de câmbio (Banco Central controla)</li>
+        </ul>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 3.2.3 DOCUMENTAÇÃO FISCAL - CHECKLIST CONFORMIDADE</button>
+      <div class="collapse-content">
+        <p>Antes de qualquer expedição sair da empresa, é OBRIGATÓRIO verificar se toda a documentação fiscal está correta, completa e conforme legislação.</p>
+
+        <h4>✅ CHECKLIST COMPLETO DE CONFORMIDADE FISCAL</h4>
+        <ul>
+          <li>☐ <strong>NF-e emitida e autorizada:</strong> Deve ter número de protocolo de autorização da SEFAZ. Status = "AUTORIZADA"</li>
+          <li>☐ <strong>DANFE impresso:</strong> Documento Auxiliar da NF-e. Uma via acompanha a carga até cliente.</li>
+          <li>☐ <strong>CT-e gerado e validado:</strong> Conhecimento de Frete aprovado pela SEFAZ. Placa do veículo conferida.</li>
+          <li>☐ <strong>Romaneio confeccionado:</strong> Lista de volumes. Assinado por conferente com data/hora.</li>
+          <li>☐ <strong>Packing List presente:</strong> Se aplicável (exportação ou cliente que exige).</li>
+          <li>☐ <strong>CFOP correto:</strong> 5102 para venda normal, 5122 para venda via web, 6102 para devolução, etc. Conforme operação.</li>
+          <li>☐ <strong>Impostos calculados:</strong> ICMS, IPI, PIS, COFINS. Valores conferidos conforme alíquotas corretas por estado/NCM.</li>
+          <li>☐ <strong>CNPJ/CPF de quem recebe correto:</strong> Deve existir. Pode ser consultado na RFB. Se falso, há multa.</li>
+          <li>☐ <strong>Endereço completo e CEP:</strong> Cliente só recebe se endereço é correto. Falta de CEP dificulta entrega.</li>
+          <li>☐ <strong>Descrição de produtos sem abreviações:</strong> "Camiseta" OK. "CMS" NÃO OK. Alfândega rejeita abreviações.</li>
+          <li>☐ <strong>NCM correto para cada item:</strong> Se NCM incorreto, cliente paga imposto errado. Pode rejeitar NF-e.</li>
+          <li>☐ <strong>Quantidade em unidade correta:</strong> "5 unidades", "2 caixas" OK. "5" sozinho, sem unidade, é rejeitado.</li>
+          <li>☐ <strong>Valor unitário e total consistentes:</strong> 5 × R$ 10 = R$ 50. Se total for R$ 60, há inconsistência. SEFAZ detecta.</li>
+          <li>☐ <strong>Documentos específicos anexados:</strong> Se frágil = etiqueta "FRÁGIL". Se perecível = certificado. Se controlado = autorização ANVISA/PF.</li>
+          <li>☐ <strong>Autorização de crédito confirmada:</strong> Se cheque pré-datado, financiamento ou crediário - aprovaçã confirmada. Cliente com limite bloqueado NÃO pode receber.</li>
+          <li>☐ <strong>Assinatura digital realizada:</strong> NF-e deve estar assinada digitalmente com certificado ICP-Brasil válido. Certificado não pode estar vencido.</li>
+          <li>☐ <strong>Nenhuma rejeição ou bloqueio no sistema:</strong> WMS ou ERP devem estar com status verde (OK) para despacho.</li>
+        </ul>
+
+        <div class="warning-box">
+          <strong>⚠️ CONSEQUÊNCIAS DE DOCUMENTAÇÃO INCOMPLETA:</strong>
+          <ul>
+            <li>❌ Bloqueio de expedição pela auditoria fiscal interna</li>
+            <li>❌ Multas para empresa (até 150% do valor da mercadoria)</li>
+            <li>❌ Apreensão de mercadoria na fiscalização</li>
+            <li>❌ Dificuldade em receber pagamento (cliente questiona se NF-e está correta)</li>
+            <li>❌ Problemas com transportadora (responsabilidade por inconsistências documentais)</li>
+            <li>❌ Processos administrativos e judiciais demorados</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 3.2.4 UNITIZAÇÃO - PALETIZAÇÃO E ORGANIZAÇÃO</button>
+      <div class="collapse-content">
+        <p><strong>Unitização</strong> é o agrupamento de itens em unidades de movimentação padronizadas (pallets, contêineres, caixas) para facilitar manipulação, armazenagem, transporte e rastreamento.</p>
+
+        <h4>📦 TIPOS PRINCIPAIS DE UNIDADES</h4>
+        <ul>
+          <li><strong>Pallets de Madeira Padrão BR:</strong> 
+            - Dimensões: 1,2m (comprimento) × 1,0m (largura) × 0,14m (altura)
+            - Peso máximo permitido: 1.500kg
+            - Vantagem: padrão nacional, compatível com empilhadeiras
+            - Regulação: NBR 14561
+            - Custo: R$ 60-150 por pallet (unitário, reutilizável)</li>
+
+          <li><strong>Pallets Plástico:</strong>
+            - Dimensões: iguais ao pallet madeira (1,2 × 1,0)
+            - Peso máximo: 1.500kg
+            - Vantagem: mais higiênico (alimentos), durável, não larga farpa
+            - Desvantagem: custo maior (R$ 300-500), peso próprio maior
+            - Uso: alimentos, medicamentos, eletrônicos premium</li>
+
+          <li><strong>Contêineres 20ft (TEU):</strong>
+            - Dimensões INTERNAS: 5,9m (comprimento) × 2,35m (largura) × 2,39m (altura)
+            - Capacidade: ~18 toneladas ou 28m³
+            - Uso: transporte marítimo, ferrovia, rodoviário longo percurso
+            - Custo aluguel: R$ 1.500-3.000 para transporte internacional</li>
+
+          <li><strong>Contêineres 40ft (FEU):</strong>
+            - Dimensões INTERNAS: 12,0m × 2,35m × 2,39m
+            - Capacidade: ~28 toneladas ou 67m³
+            - Uso: maior volume, melhor economia de escala
+            - Custo: mais eficiente por m³ vs 20ft</li>
+
+          <li><strong>Caixas/Bins Plásticas:</strong>
+            - Dimensões variadas (pequeno, médio, grande)
+            - Uso: produtos pequenos, frágeis, de alto valor (eletrônicos, jóias)
+            - Vantagem: fácil manejo, rastreamento individual
+            - Desvantagem: muitas caixas = muitas unidades para gerenciar</li>
+
+          <li><strong>Racks/Gaiolas de Metal:</strong>
+            - Estrutura aberta, metal, rodas
+            - Capacidade: até 1.000kg
+            - Uso: produtos não-empilháveis, cargas com muitos itens diferentes
+            - Vantagem: reutilizável, fácil limpeza
+            - Desvantagem: ocupa espaço mesmo vazio</li>
+        </ul>
+
+        <h4>⚖️ CÁLCULO DE PALETIZAÇÃO</h4>
+        <p style="background: #fff3cd; padding: 10px; border-radius: 5px; margin: 10px 0;">
+          <strong>Exemplo:</strong> Carga de 45 caixas, 15kg cada<br>
+          Total: 45 × 15kg = 675kg<br>
+          Pallets necessários: 675kg ÷ 1.500kg/pallet = 0,45 → arredondar para 1 pallet<br>
+          <br>
+          Outro exemplo: 150 caixas de 10kg cada<br>
+          Total: 150 × 10kg = 1.500kg<br>
+          Pallets: 1.500kg ÷ 1.500kg = 1 pallet (cheio!)<br>
+          <br>
+          Mais um: 300 caixas de 5kg cada<br>
+          Total: 300 × 5kg = 1.500kg<br>
+          1 pallet = 1.500kg (máximo)<br>
+          Pallets necessários: 1.500kg ÷ 1.500kg = 1, MAS verificar se cabe fisicamente na altura!<br>
+          Se cada caixa ocupa 0,25m altura, 300 caixas = 75m de altura → NÃO CABE<br>
+          Solução: usar 2 pallets, empilhar de forma estratégica
+        </p>
+
+        <h4>✓ VANTAGENS DA UNITIZAÇÃO</h4>
+        <ul>
+          <li>✓ Redução de <strong>tempo de movimentação</strong> (máquinas fazem o trabalho de 5-10 pessoas)</li>
+          <li>✓ Diminuição de <strong>avarias e perdas</strong> (menos manipulação manual)</li>
+          <li>✓ Melhor <strong>controle de estoque</strong> (rastreabilidade por unidade = pallet 001, 002, etc)</li>
+          <li>✓ Otimização de <strong>espaço em armazém e veículo</strong> (empilhamento eficiente)</li>
+          <li>✓ Facilita <strong>automação</strong> (RFID etiqueta pallet, lê automaticamente quando passa em portal)</li>
+          <li>✓ Reduz <strong>tempo de carga/descarga</strong> (1 empilhadeira move 1 pallet em 30 segundos)</li>
+        </ul>
+
+        <p><span class="badge">Norma Técnica:</span> NBR 14561 - Paletes de Madeira - Classificação e Dimensões; ISO 1600 - Dimensões</p>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 3.2.5 AMARRAÇÃO DE CARGA - TÉCNICAS E ACESSÓRIOS DE SEGURANÇA</button>
+      <div class="collapse-content">
+        <p><strong>Amarração de carga</strong> é o processo de fixação e estabilização de mercadorias durante o transporte para evitar deslocamentos, danos e acidentes graves. É OBRIGATÓRIA por lei e regulamentada por normas técnicas brasileiras e código de trânsito.</p>
+
+        <h4>🔐 TÉCNICAS PRINCIPAIS DE AMARRAÇÃO</h4>
+        <ul>
+          <li><strong>Amarração em "X":</strong> Duas correias (ou cintas) presas cruzadas em formato de X no topo da carga.
+            - Indicada para: cargas retangulares, pallets, caixas empilhadas
+            - Força: FORTE - resist até 3.000kgf de movimento lateral
+            - Como fazer: 1ª cinta sai do lado esquerdo dianteiro para direito traseiro; 2ª cinta sai de direito dianteiro para esquerdo traseiro</li>
+
+          <li><strong>Amarração Paralela:</strong> Duas correias paralelas (não cruzadas), ambas no mesmo sentido, presas horizontalmente.
+            - Indicada para: cargas longas (tubos, vigas, tábuas), cilindros
+            - Força: adequada para produtos lineares
+            - Vantagem: não afeta topo da carga (importante se carga é alta)</li>
+
+          <li><strong>Amarração em "V" (ou "V" Invertido):</strong> Duas correias formando V invertido, saindo de pontos altos e convergindo para baixo.
+            - Indicada para: peças grandes, irregulares
+            - Força: protege dos lados e deslize frontal
+            - Ideal para: cargas pesadas de formato irregular</li>
+
+          <li><strong>Amarração Envolvente (ou "Abraço"):</strong> Cinta passa totalmente ao redor da carga (360°), como um abraço.
+            - Indicada para: produtos MUITO frágeis ou de altíssimo valor
+            - Força: MÁXIMA - resist até 5.000kgf
+            - Desvantagem: usa mais material, mais trabalhosa
+            - Ideal: vidro temperado, arte, eletrônicos premium</li>
+
+          <li><strong>Ponto de Ancoragem:</strong> Fixação em anéis, travas, argolas do veículo (não pode prender em bumper ou vidro).
+            - OBRIGATÓRIO: toda cinta deve estar presa em ponto de ancoragem. Presa no "ar" não funciona.
+            - Verificar: anéis devem estar ÍNTEGROS, não soltos ou enferrujados
+            - Distância: máximo 1,5m entre pontos de ancoragem</li>
+        </ul>
+
+        <h4>🔧 ACESSÓRIOS E MATERIAIS DE AMARRAÇÃO</h4>
+        <ul>
+          <li><strong>Cintas de Poliéster:</strong>
+            - Resistência: 1.000kgf a 3.000kgf (conforme espessura)
+            - Durabilidade: reutilizável até 6 meses com uso normal
+            - Custo: R$ 10-30 por cinta (unitário)
+            - Vantagem: leve, fácil de trabalhar, boa resistência</li>
+
+          <li><strong>Fitas Adesivas Reforçadas (Fita de Embalagem):</strong>
+            - Uso: vedação de caixas, selagem de volumes
+            - Evita: abertura acidental, rasgamento da caixa durante transporte
+            - Custo: R$ 15-50 por rolo
+            - Qualidade importante: resina acrílica (melhor) vs. rubber (pior)</li>
+
+          <li><strong>Cantoneiras/Protetores de Borda:</strong>
+            - Material: papelão, espuma ou plástico
+            - Função: proteger arestas, distribuir pressão da cinta (não deixa marca)
+            - Uso: ESPECIALMENTE para produtos sensíveis (caixas lacradas, eletrônicos)
+            - Custo: R$ 2-5 por peça</li>
+
+          <li><strong>Colchonete Anti-Derrapante (Slip Sheet):</strong>
+            - Material: borracha, plástico ou poliuretano
+            - Função: evitar deslizamento entre pallets/volumes empilhados
+            - Como funciona: aumenta coeficiente de atrito (aumenta "pegada")
+            - Custo: R$ 5-15 por colchonete
+            - Resultado: pode permitir empilhamento sem amarra adicional</li>
+
+          <li><strong>Sacos/Mantas Protetoras:</strong>
+            - Material: plástico (transparente ou opaco), lona
+            - Função: proteção contra intempéries (chuva, poeira, vento), UV
+            - Uso: especialmente importantes em transporte longo (>8 horas)
+            - Custo: R$ 10-50 por unidade</li>
+
+          <li><strong>Lacres de Segurança (Seladores de Plástico):</strong>
+            - Material: plástico numerado
+            - Função: indicar se alguém abriu carga durante transporte (se lacre quebrado = abertura)
+            - Rastreabilidade: cada lacre tem número único, registrado na NF
+            - Obrigatório em: transporte interestadual, cargas de alto valor, medicamentos
+            - Custo: R$ 1-3 por lacre</li>
+
+          <li><strong>Correntes, Cabos de Aço:</strong>
+            - Resistência: altíssima (>10.000kgf)
+            - Uso: cargas MUITO pesadas (maquinário, estruturas de metal)
+            - Desvantagem: pesado, difícil de trabalhar, caro
+            - Custo: R$ 50-200 por unidade</li>
+        </ul>
+
+        <h4>⚖️ NORMAS TÉCNICAS E LEGISLAÇÃO</h4>
+        <ul>
+          <li><strong>ABNT NBR ISO 14644-1:</strong> Segurança no Transporte de Cargas em Veículos Rodoviários. Define requisitos de amarração, pontos de ancoragem, distâncias.</li>
+          <li><strong>Resolução CONTRAN nº 780/2019:</strong> Código de Trânsito. Dirigir com carga inadequadamente fixada é MULTA + Apreensão do veículo. Valor da multa: até R$ 1.500 por cada infração.</li>
+          <li><strong>Lei nº 13.103/2015:</strong> Lei do Motorista. Motorista é penalmente responsável se deixa carga solta. Pode resultar em processo criminal, não apenas multa administrativa.</li>
+        </ul>
+
+        <div class="case-study">
+          <strong>📊 CASE REAL: NATURA COSMÉTICOS</strong><br>
+          Natura implementou treinamento padronizado em técnicas de unitização e amarração preventiva em seus 45 centros de distribuição. Resultado: <strong>queda de 18% em avarias</strong>, economizando mais de R$ 2 milhões anuais em reclamações, devoluções e reprocessamento. Investimento em treinamento: R$ 50 mil. ROI: 40:1 (Revista Tecnologística, 2023).
+        </div>
+
+        <div class="warning-box">
+          <strong>⚠️ ERROS COMUNS QUE RESULTAM EM ACIDENTES:</strong>
+          <ul>
+            <li>❌ Cinta presa em "falso ponto" (não é ponto de ancoragem oficial)</li>
+            <li>❌ Cinta muito frouxca (não impede movimento)</li>
+            <li>❌ Cinta muito apertada (danifica produto ou rompe na estrada)</li>
+            <li>❌ Uso de material inadequado (corda, corrente velha)</li>
+            <li>❌ Falta de cantoneiras (marca/danifica produto)</li>
+            <li>❌ Nenhuma proteção contra intempéries</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO 4: CONFERÊNCIA -->
+    <div id="sec4" class="section">
+      <h2>4. CONFERÊNCIA DE PEDIDOS - QUALIDADE E PRECISÃO</h2>
+
+      <p>Conferência é o processo operacional crítico e final que garante que o pedido CORRETO, com QUANTIDADE EXATA, QUALIDADE INTACTA e DOCUMENTAÇÃO COMPLETA, chegue ao cliente. Uma falha em conferência resulta em devolução, reclamação, perda de cliente e custos enormes.</p>
+
+      <h3>4.1 Técnicas de Conferência - Comparativa</h3>
+
+      <table>
+        <tr>
+          <th>TÉCNICA</th>
+          <th>DESCRIÇÃO</th>
+          <th>VANTAGENS</th>
+          <th>DESVANTAGENS</th>
+          <th>CUSTO INVESTIMENTO</th>
+          <th>TAXA ERRO</th>
+        </tr>
+        <tr>
+          <td><strong>Manual</strong></td>
+          <td>Conferente lê lista papel, conta visualmente, marca conforme</td>
+          <td>Baixo investimento, muito flexível, identifica detalhes visuais</td>
+          <td>Muito lento, propenso a erros humanos, cansativo após 4h</td>
+          <td>~R$ 500 (prancheta)</td>
+          <td>~5-10 erros/1000</td>
+        </tr>
+        <tr>
+          <td><strong>Informatizada</strong></td>
+          <td>Coletores de dados portáteis, código de barras lido, sistema valida</td>
+          <td>Preciso (99%+), rápido, rastreável, integrado com WMS, reduz 60% tempo</td>
+          <td>Investimento inicial, requer treinamento operacional, depende de sistema</td>
+          <td>~R$ 50-100mil (infra)</td>
+          <td>~1 erro/1000</td>
+        </tr>
+        <tr>
+          <td><strong>Automática</strong></td>
+          <td>RFID, esteiras de leitura, câmeras/IA, máquinas de visão</td>
+          <td>Máxima precisão (99,9%+), altíssima velocidade, zero fadiga, 24/7</td>
+          <td>Investimento MUITO alto, complexidade técnica, requer manutenção especializada</td>
+          <td>~R$ 500mil-1mi</td>
+          <td>~0,1 erros/1000</td>
+        </tr>
+      </table>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 4.1.1 CONFERÊNCIA DOCUMENTAL - PROCESSO DETALHADO</button>
+      <div class="collapse-content">
+        <p>Conferência documental verifica se os documentos de expedição estão tecnicamente corretos, consistentes com pedido original e conformes com legislação fiscal.</p>
+
+        <h4>9️⃣ PROCESSO PASSO-A-PASSO COMPLETO</h4>
+        <ol style="margin-left: 30px; margin-top: 15px;">
+          <li><strong>Obtenção de Dados Iniciais:</strong> Conferente recebe número do pedido/embarque no WMS. Sistema puxa dados da venda original (cliente, itens, quantidade, valores).</li>
+
+          <li><strong>Coleta de Toda Documentação:</strong> Reúne NF-e impressa, CT-e, romaneio, packing list (se exportação), documentos específicos (ANVISA, PF, certificados, etc).</li>
+
+          <li><strong>Verificação de Existência:</strong> Confirma que TODOS os documentos obrigatórios estão presentes. Checklist:
+            ☐ NF-e ☐ DANFE ☐ CT-e ☐ Romaneio ☐ Docs. Específicos</li>
+
+          <li><strong>Leitura e Extração de Dados-Chave:</strong> Conferente lê de cada documento os dados mais importantes e compara:
+            - NF-e: CNPJ cliente, valor total, CFOP, NCM, quantidade itens, peso
+            - CT-e: placa veículo, rota, volumes, peso total
+            - Romaneio: volumes, peso total, lista de itens
+          </li>
+
+          <li><strong>Comparação com Pedido Original:</strong> Cruza dados documentais com pedido armazenado no ERP/WMS:
+            ✓ Quantidade bate? (pedido pediu 100, documentos mostram 100)
+            ✓ SKU bate? (pedido é item XYZ, documentos indicam item XYZ)
+            ✓ Cliente bate? (CNPJ correto, endereço correto)
+            ✓ Peso aproximado bate? (pequena margem de 5% é ok)</li>
+
+          <li><strong>Validação de CFOP:</strong> Verifica se código fiscal está correto para tipo de operação:
+            - 5102 = venda de mercadoria para revenda (B2B normal)
+            - 5122 = venda de mercadoria por e-commerce (B2C)
+            - 5112 = venda de produto importado
+            - 6102 = devolução de venda (cliente devolveu produto)
+            - Se CFOP errado → cliente paga imposto incorreto → rejeita NF-e</li>
+
+          <li><strong>Conferência de Impostos:</strong> Confere cálculos de ICMS, IPI, PIS, COFINS:
+            - Base de cálculo correta?
+            - Alíquota correta para estado/produto?
+            - Valores calculados corretamente (=base × alíquota)?
+            - Se não bate = pode significar erro do sistema ou fraude fiscal</li>
+
+          <li><strong>Validação de Identificação:</strong> Verifica dados de remetente e destinatário:
+            - CNPJ remetente válido e ativo? (pode consultar em www.receita.fazenda.gov.br)
+            - CNPJ destinatário válido? (não pode ser "00000000000000")
+            - CPF (se consumidor final) válido?
+            - Se CNPJ falso = empresa está cometendo crime, NF-e será rejeitada</li>
+
+          <li><strong>Assinatura e Autorização:</strong> Valida que todos os documentos foram assinados digitalmente e autorizados:
+            - NF-e: tem certificado ICP-Brasil válido (não expirado)?
+            - CT-e: tem certificado válido?
+            - Se assinatura inválida = documento não tem valor legal</li>
+
+          <li><strong>Registro de Resultado:</strong> Conferente registra no WMS:
+            ✓ Se OK: "CONFERÊNCIA DOCUMENTAL APROVADA" → prossegue para próxima etapa
+            ✗ Se ERRO: "CONFERÊNCIA DOCUMENTAL REJEITADA - Motivo: X" → pedido é bloqueado até resolução</li>
+        </ol>
+
+        <h4>📋 DOCUMENTOS ESPECÍFICOS A VERIFICAR</h4>
+        <ul>
+          <li>☐ <strong>NF-e:</strong> Série/número único, data, CFOP, cliente, itens (SKU, descrição), quantidade, valores, impostos calculados</li>
+          <li>☐ <strong>DANFE:</strong> Cópia impressa de NF-e. Deve ter código de barras legível e código QR.</li>
+          <li>☐ <strong>CT-e/MDF-e:</strong> Placa veículo, RNTRC transportadora, rota (origem/destino), volumes, peso total, frete</li>
+          <li>☐ <strong>Romaneio:</strong> Quantidade de volumes, peso total, lista item-por-item, assinatura conferente</li>
+          <li>☐ <strong>Packing List:</strong> Se exportação - descrição detalhada conteúdo, valores, NCM, país origem</li>
+          <li>☐ <strong>Docs. Específicos:</strong> Se frágil = comprovação embalagem. Se perecível = certificado. Se controlado = autorização ANVISA/PF/etc</li>
+          <li>☐ <strong>Autorização de Crédito:</strong> Se aplicável - cheque pré-datado, financiamento, crediário autorizado</li>
+        </ul>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 4.1.2 CONFERÊNCIA FÍSICA - VERIFICAÇÃO SENSORIAL</button>
+      <div class="collapse-content">
+        <p>Conferência física é a verificação sensorial (visual, tátil, algumas vezes olfativa) que a mercadoria real corresponde exatamente ao que está descrito nos documentos e pedido original.</p>
+
+        <h4>🔍 PROTOCOLO DETALHADO DE CONFERÊNCIA FÍSICA</h4>
+        <ol style="margin-left: 30px; margin-top: 15px;">
+          <li><strong>Preparação da Zona de Conferência:</strong> Separador leva itens (em carrinho ou container) até zona de conferência com iluminação adequada, bancada limpa, documentação à mão.</li>
+
+          <li><strong>Leitura de Código de Barras:</strong> Conferente com coletor (ou celular com app) lê barcode de cada item. Sistema compara com pedido. Se não bate = alerta visual/sonoro.</li>
+
+          <li><strong>Contagem de Quantidade:</strong> 
+            - Conta visualmente ou com coletor
+            - Compara com pedido (pedido pede 50? confere se tem 50)
+            - Se diferença = registra divergência
+            - Margem de erro aceita: tipicamente ≤1 item para pedidos < 20 itens, ≤2% para pedidos maiores</li>
+
+          <li><strong>Inspeção de Qualidade/Avarias:</strong> Verifica VISUALMENTE se há:
+            ✗ Danos na embalagem (caixa amassada, rasgada)
+            ✗ Danos no produto (quebrado, riscado, deformado)
+            ✗ Manchas, bolor (sinal de umidade)
+            ✗ Sinais de abertura prévia (embalagem violada)
+            Se haver = produto é REJEITADO e abre chamado com fornecedor</li>
+
+          <li><strong>Verificação de Lote e Validade:</strong> (Crítico para alimentos, medicamentos, cosméticos)
+            - Lê data de validade visível
+            - Se vencido ou próximo vencimento (< 5% vida útil) = REJEITADO
+            - Verifica FIFO (First In, First Out): deve sair primeiro o lote mais antigo
+            - Se não segue FIFO = pode resultar em produto vencido llegando cliente</li>
+
+          <li><strong>Verificação de Especificações:</strong> Compara atributos com pedido:
+            - Cor confere? (pedido pedia azul, recebeu azul ou vermelho?)
+            - Tamanho confere? (pedido pedia P, recebeu P ou M?)
+            - Modelo confere? (pedido pedia modelo X, recebeu modelo X ou Y?)
+            Se não confere = REJEIÇÃO e retorno ao picking</li>
+
+          <li><strong>Contagem de Volumes/Caixas:</strong> Confirma quantidade de volumes:
+            - Pedido deve ter 5 caixas, confere se tem 5 (não 4 ou 6)
+            - Se quantidade de volumes não bate = pode ser que caixa foi perdida ou adicionada por engano</li>
+
+          <li><strong>Pesagem Final:</strong> Pesa carga em balança (se > 5kg, recomenda-se) para confirmar peso total:
+            - Peso documental: romaneio diz 25kg
+            - Peso real medido: 24,8kg (diferença de 0,2kg = OK, normal por umidade/ar)
+            - Se diferença > 5% = investigar se falta item ou peso incorreto no documento</li>
+
+          <li><strong>Registro de Resultado:</strong> Conferente registra no WMS:
+            ✓ "CONFERÊNCIA FÍSICA APROVADA - 100% itens conferidos, sem avarias detectadas"
+            ✗ "CONFERÊNCIA FÍSICA COM DIVERGÊNCIA - Faltam 3 unidades de SKU XYZ"
+            Pedido é bloqueado até resolução de divergências</li>
+
+          <li><strong>Comunicação de Problemas:</strong> Se houver problema:
+            - Avisa supervisor imediatamente
+            - Abre "Chamado de Não-Conformidade" no WMS
+            - Se falta item = retorna ao picking para recolher
+            - Se avaria = marca como "produto danificado", inicia devolução ao fornecedor</li>
+        </ol>
+
+        <h4>📊 TIPOS DE CONFERÊNCIA FÍSICA</h4>
+        <ul>
+          <li><strong>Conferência 100% (Total):</strong> Confere TODOS os itens de TODOS os pedidos. 
+            - Aplicação: altos valores, clientes VIP, produtos críticos (medicamentos)
+            - Tempo: 10-15 minutos por pedido
+            - Precisão: ~99,8%
+            - Custo: alto
+            - Trade-off: lento, mas máxima segurança</li>
+
+          <li><strong>Conferência Amostral (Estatística):</strong> Confere amostra (ex: 10%) dos itens, método estatístico.
+            - Aplicação: volumes altíssimos (>1.000 pedidos/dia), processo estável
+            - Amostra típica: raiz quadrada do tamanho do lote (ex: 100 pedidos → √100 = 10 → confere 10)
+            - Tempo: 3-5 minutos por pedido
+            - Precisão: ~98-99%
+            - Vantagem: muito mais rápido, ideal para e-commerce</li>
+
+          <li><strong>Conferência por Zona:</strong> Cada operador de picking é responsável por conferir sua zona.
+            - Divisão: armazém dividido em 5-10 zonas geográficas
+            - Responsabilidade: cada zona tem seu conferente
+            - Vantagem: distribuição de trabalho, responsabilidade clara
+            - Desvantagem: pode haver diferenças de rigor entre zonas</li>
+
+          <li><strong>Conferência Dupla (Dupla Conferência):</strong> Dois conferentes confirmam independentemente.
+            - Aplicação: produtos altíssimo valor (joias, eletrônicos premium)
+            - Processo: 1º confere, registra; 2º confere sem saber resultado 1º; comparam resultados
+            - Se divergência entre os dois = investigação adicional
+            - Precisão: ~99,9%
+            - Custo: muito alto (requer 2x de tempo)</li>
+        </ul>
+
+        <h4>📈 INDICADORES DE QUALIDADE DA CONFERÊNCIA FÍSICA</h4>
+        <ul>
+          <li><strong>Taxa de Erro:</strong> Erros por 1.000 pedidos conferidos. META: < 1 erro/1.000 (99,9% acurácia)</li>
+          <li><strong>Tempo de Conferência:</strong> Minutos por pedido. 
+            - Manual: 8-12 min
+            - Informatizada: 2-4 min
+            - Automática: <30 segundos</li>
+          <li><strong>Avarias Detectadas:</strong> % de danos encontrados ANTES do despacho. META: detectar 95%+ (evita chegar danificado ao cliente)</li>
+          <li><strong>Reclamações Pós-Entrega:</strong> % de pedidos com erro APÓS saída. META: < 0,5% (significa 99,5% perfeitos chegam ao cliente)</li>
+          <li><strong>Throughput (Produtividade):</strong> Pedidos conferidos por hora. 
+            - Manual: 5-8 pedidos/hora
+            - Informatizada: 15-20 pedidos/hora
+            - Automática: 60+ pedidos/hora</li>
+        </ul>
+      </div>
+
+      <button class="collapse-btn" onclick="toggleCollapse(this)">▶ 4.1.3 REGISTRO DE CONFORMIDADES E GESTÃO DE NÃO-CONFORMIDADES</button>
+      <div class="collapse-content">
+        <p>Registro de conformidades documenta quando tudo está correto (permite liberação para despacho). Gestão de não-conformidades rastreia problemas para análise, correção e melhoria contínua.</p>
+
+        <h4>🔴 TIPOS PRINCIPAIS DE NÃO-CONFORMIDADES</h4>
+        <ul>
+          <li><strong>Quantidade Errada:</strong> Pedido especifica 50 unidades, mas foram separadas 49 (falta 1) ou 51 (sobra 1)</li>
+          <li><strong>Item Errado:</strong> Separador colheu SKU A quando deveria ter colhido SKU B (erro de picking)</li>
+          <li><strong>Qualidade/Avaria:</strong> Produto chegou quebrado, amassado, disfuncionante, com defeito de fabricação</li>
+          <li><strong>Data de Validade:</strong> Produto vencido ou muito próximo do vencimento (FIFO violado)</li>
+          <li><strong>Especificação Diferente:</strong> Cor, tamanho, modelo, marca não confere com pedido</li>
+          <li><strong>Documentação Incompleta:</strong> Falta documento obrigatório (certificado, licença, autorização ANVISA)</li>
+          <li><strong>Embalagem Danificada:</strong> Caixa amassada, rasgada, molhada, proteção insuficiente</li>
+          <li><strong>Peso/Dimensão Incorretos:</strong> Não batem com documentação (pode afetar frete, cubo volumétrico)</li>
+          <li><strong>Mistura de Lotes:</strong> Dois lotes diferentes do mesmo produto foram embalados juntos (pode afetar clientes com alergia)</li>
+          <li><strong>Identificação Faltante:</strong> Etiqueta de endereço, barcode ou código rastreamento não foi colada</li>
+        </ul>
+
+        <h4>🔄 FLUXO COMPLETO DE CORREÇÃO</h4>
+        <ol style="margin-left: 30px; margin-top: 15px;">
+          <li><strong>DETECÇÃO:</strong> Conferente identifica divergência durante conferência. Registra no WMS com código específico de não-conformidade (ex: "QTD_ERRADA", "ITEM_ERRADO", "AVARIA").</li>
+
+          <li><strong>COMUNICAÇÃO AUTOMÁTICA:</strong> Sistema WMS envia notificação para:
+            - Supervisor de picking (se erro de separação)
+            - Controle de qualidade (se avaria)
+            - Gerente de expedição (se documentação)
+            - Gestor de reclamações (para tracking)</li>
+
+          <li><strong>INVESTIGAÇÃO E ANÁLISE DE CAUSA RAIZ:</strong> Gerente analisa:
+            - Qual foi o erro exato?
+            - Quem cometeu (qual operador, qual turno)?
+            - Quando ocorreu (data/hora)?
+            - Por que ocorreu (erro humano, sistema, produto defeituoso)?
+            - É erro recorrente ou isolado?</li>
+
+          <li><strong>AÇÃO CORRETIVA:</strong> Conforme tipo problema:
+            - <strong>Se erro de picking:</strong> Recolhe item CORRETO do armazém, descarta item errado (ou devolve ao estoque se reutilizável). Etiqueta novamente.
+            - <strong>Se avaria:</strong> Avalia se possível reparar/re-embalar com melhor proteção. Se não, abre chamado de devolução com fornecedor/transportadora, registra prejuízo.
+            - <strong>Se documento:</strong> Solicitação URGENTE ao setor fiscal para complementação (ex: falta autorização ANVISA). Pode atrasar despacho.
+            - <strong>Se especificação:</strong> Trocam produto pelo correto. Produto incorreto volta ao estoque como "devolução interna".
+            - <strong>Se validade:</strong> Descartam produto. Abre reclamação com fornecedor (se vencimento estava próximo na compra, fornecedor deve reembolsar).</li>
+
+          <li><strong>REPROCESSAMENTO:</strong> Item corrigido volta para conferência COMPLETA (do início, como se fosse novo pedido). Não pula etapas.</li>
+
+          <li><strong>VALIDAÇÃO:</strong> Se segunda conferência OK → "APROVADO". Caso contrário → ciclo se repete.</li>
+
+          <li><strong>COMUNICAÇÃO AO CLIENTE:</strong> Se atraso resultar em não-cumprimento de prazo:
+            - Telefone para cliente explicando situação (transparência)
+            - Oferece desconto ou brinde (retenção)
+            - Envia e-mail com desculpas formais
+            - Registra como "atrasado - motivo interno"</li>
+
+          <li><strong>LIBERAÇÃO/BLOQUEIO:</strong> 
+            - Se resolvido: sistema marca "AUTORIZADO PARA DESPACHO"
+            - Se não resolvido após 24h: comunica cliente de impossibilidade de entregar no prazo acordado. Oferece cancellation ou delivery posterior.</li>
+
+          <li><strong>ANÁLISE DE TENDÊNCIA:</strong> Registra em planilha/BI:
+            - Tipo de não-conformidade (código)
+            - Operador que cometeu erro (se aplicável)
+            - Turno (manhã, tarde, noite)
+            - Horário (9h-10h? - síndrome pós-café)
+            - Frequência (é recorrente?)
+            - Custo do erro (quantos reais custou corrigir)
+
+            Análise mensal: identifica PADRÕES. Ex: "Turno da noite tem 3x mais erros" → investigar causa (cansaço, falta de supervisor?, sistema lento?)</li>
+        </ol>
+
+        <h4>📋 DADOS REGISTRADOS POR CADA NÃO-CONFORMIDADE</h4>
+        <ul>
+          <li>Data e hora de detecção</li>
+          <li>Número do pedido afetado</li>
+          <li>Tipo de não-conformidade (código predefinido)</li>
+          <li>Descrição detalhada do problema</li>
+          <li>Foto (se problema visual - avaria, dano)</li>
+          <li>Nome do conferente que detectou</li>
+          <li>Ação tomada (reprocessar, descartar, devolver, etc)</li>
+          <li>Responsável pela ação</li>
+          <li>Data e hora de resolução</li>
+          <li>Impacto: atraso no pedido? Perda de cliente? Custo financeiro?</li>
+          <li>Causa raiz identificada</li>
+          <li>Ação preventiva para não repetir</li>
+        </ul>
+
+        <div class="case-study">
+          <strong>📊 CASE: RAIA DROGASIL</strong><br>
+          Raia Drogasil (rede de farmácias com 3000+ lojas) implementou sistema de conferência informatizada com coletores RFID em 98 centros de distribuição. Resultado: <strong>redução de 33% em erros</strong> de expedição, melhoria de confiabilidade de entregas em 45%, e economia de R$ 18 milhões em 12 meses com redução de devoluções/reclamações. Investimento inicial: R$ 8 milhões. Payback: 5 meses (Valor Econômico, 2024).
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERÊNCIAS FINAIS -->
+    <div id="refs" class="section">
+      <h2>📚 REFERÊNCIAS BIBLIOGRÁFICAS E INSTITUCIONAIS COMPLETAS</h2>
+
+      <div class="references">
+        <h3>Órgãos e Instituições de Ensino</h3>
+        <ul>
+          <li><strong>SENAI (Serviço Nacional de Aprendizagem Industrial):</strong> Módulos de Logística Empresarial, Transportes e Gestão de Processos Logísticos. 2023-2024. www.senai.br</li>
+          <li><strong>CNAD (Confederação Nacional dos Administradores):</strong> Gestão de Processos Logísticos e Operacionais em Centros de Distribuição. 2024.</li>
+          <li><strong>ILT (Instituto de Logística e Transportes):</strong> Cursos de Especialização em Logística Moderna, Supply Chain Management. São Paulo, 2023-2024. www.iltbrasil.org.br</li>
+        </ul>
+
+        <h3>Livros e Publicações Técnicas</h3>
+        <ul>
+          <li><strong>Ballou, Ronald H.</strong> <em>Logística Empresarial: Transporte, Administração de Materiais e Distribuição Física.</em> 2ª Edição. São Paulo: Atlas, 2020. ISBN 978-8522496466. Clássico da logística com 700+ páginas.</li>
+          <li><strong>Novaes, Antônio Galvão.</strong> <em>Logística e Gerenciamento da Cadeia de Distribuição: Estratégia, Operação e Avaliação.</em> 4ª Edição. Rio de Janeiro: Campus-Elsevier, 2020. ISBN 978-8535293609. Prático e aplicado.</li>
+          <li><strong>Cruz, E.T.</strong> <em>Gestão de Transportes: Terceirização Versus Operação Própria.</em> Saraiva, 2021. Especializado em transportes e terceirização.</li>
+        </ul>
+
+        <h3>Legislação Federal Brasileira</h3>
+        <ul>
+          <li><strong>Lei nº 12.865, de 9 de Outubro de 2013:</strong> Institui a Nota Fiscal Eletrônica (NF-e) e Conhecimento de Transporte Eletrônico (CT-e). Publicada no Diário Oficial da União.</li>
+          <li><strong>Decreto nº 7.979, de 8 de Abril de 2013:</strong> Regulamenta a Lei nº 12.865. Define procedimentos técnicos para NF-e.</li>
+          <li><strong>Lei nº 13.103, de 2 de Março de 2015:</strong> Dispõe sobre o exercício da profissão de Motorista. Código de Trânsito Brasileiro. Obrigatória para transportadores.</li>
+          <li><strong>Portarias Receita Federal do Brasil (RFB) - Atualizadas 2024:</strong> Instruções técnicas para emissão de NF-e, CT-e, validação de dados. www.receita.fazenda.gov.br</li>
+        </ul>
+
+        <h3>Regulamentações de Órgãos Específicos</h3>
+        <ul>
+          <li><strong>ANTT (Agência Nacional de Transportes Terrestres):</strong> Resoluções nº 5.847/2019 (CT-e e MDF-e), nº 780/2019 (Amarração de Cargas). www.antt.gov.br</li>
+          <li><strong>CONTRAN (Conselho Nacional de Trânsito):</strong> Resolução nº 780/2019 - Segurança no Transporte. Multas e penalidades.</li>
+          <li><strong>ANVISA (Agência Nacional de Vigilância Sanitária):</strong> Regulamentações para medicamentos, alimentos, cosméticos. www.anvisa.gov.br</li>
+          <li><strong>MAPA (Ministério da Agricultura, Pecuária e Abastecimento):</strong> Certificados de Origem, Fitossanitários, GTA. www.mapa.gov.br</li>
+          <li><strong>IBAMA (Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis):</strong> Produtos florestais, animais silvestres. www.ibama.gov.br</li>
+        </ul>
+
+        <h3>Normas Técnicas ABNT</h3>
+        <ul>
+          <li><strong>ABNT NBR 14561:</strong> Paletes de Madeira - Classificação, Dimensões e Tolerâncias. 2016. Define padrão brasileiro de pallets.</li>
+          <li><strong>ABNT NBR ISO 14644-1:</strong> Segurança no Transporte de Cargas em Veículos Rodoviários. 2015. Requisitos de amarração, pontos ancoragem.</li>
+          <li><strong>ABNT NBR 7250:</strong> Símbolos de Orientação para Cargas. Define etiquetas "FRÁGIL", "TOPO", "PROTEGER DE UMIDADE".</li>
+          <li><strong>ISO 1600:</strong> Dimensões de Contêineres ISO Internacionais. Padrão para 20ft e 40ft.</li>
+        </ul>
+
+        <h3>Estudos de Caso e Pesquisas 2023-2024</h3>
+        <ul>
+          <li><strong>Exame Logística:</strong> "Aumentando Eficiência no E-commerce: Casos de Sucesso do Varejo Brasileiro". Publicação 2024. Magazine Luiza, Americanas.</li>
+          <li><strong>LogWeb:</strong> "Expansão do Cross Docking no Brasil: Tendências 2024". Revista Especializada em Logística. Análise: Mercado Livre, B2Brazil.</li>
+          <li><strong>Revista Tecnologística:</strong> "Unitização de Cargas e Redução de Avarias: Casos Práticos de Implementação". Publicação 2023. Natura, Aesop.</li>
+          <li><strong>Valor Econômico:</strong> "Redução de Erros em Centros de Distribuição: Tecnologia e RH". Jornal de Negócios, 2024. Raia Drogasil, Dafiti.</li>
+        </ul>
+
+        <h3>Sistemas e Tecnologias Referenciadas</h3>
+        <ul>
+          <li><strong>WMS (Warehouse Management System):</strong> SAP, Oracle, JDA Software, Manhattan Associates (mencionado em casos)</li>
+          <li><strong>TMS (Transportation Management System):</strong> Sennder, Loggi, Uber Freight (empresas que utilizam)</li>
+          <li><strong>ERP (Enterprise Resource Planning):</strong> SAP, Oracle, Totvs, Protheus</li>
+          <li><strong>Sistemas de Rastreamento:</strong> GPS, RFID, IoT, Blockchain (em implementação)</li>
+        </ul>
+
+        <h3>Contatos Úteis</h3>
+        <ul>
+          <li><strong>Receita Federal:</strong> www.receita.fazenda.gov.br | Tel: 146 (central atendimento)</li>
+          <li><strong>SEFAZ (Secretarias Fazendárias Estaduais):</strong> www.sefaz.com.br (portal unificado)</li>
+          <li><strong>ANTT:</strong> www.antt.gov.br | Tel: (61) 2105-8000</li>
+          <li><strong>ANVISA:</strong> www.anvisa.gov.br | Tel: (61) 3462-5000</li>
+          <li><strong>Sinditaxistas/Sindicato Transportadores:</strong> Para obter informações atualizadas de regulamentações</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn-topo" onclick="scrollToTop()">⬆</button>
+
+  <script>
+    // Busca em tempo real
+    document.getElementById('searchBox').addEventListener('keyup', function() {
+      const termo = this.value.toLowerCase();
+      const sections = document.querySelectorAll('.section');
+      let encontrou = false;
+
+      sections.forEach(section => {
+        const conteudo = section.textContent.toLowerCase();
+        if (termo === '' || conteudo.includes(termo)) {
+          section.classList.remove('hidden');
+          if (!encontrou) {
+            encontrou = true;
+            section.classList.add('active');
+          } else {
+            section.classList.remove('active');
+          }
+        } else {
+          section.classList.add('hidden');
+          section.classList.remove('active');
+        }
+      });
+    });
+
+    // Mostrar seção
+    function mostrarSecao(id) {
+      document.querySelectorAll('.section').forEach(s => {
+        s.classList.remove('active');
+        s.classList.remove('hidden');
+      });
+      document.getElementById(id).classList.add('active');
+      document.getElementById('searchBox').value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Expandir/Recolher
+    function toggleCollapse(btn) {
+      btn.classList.toggle('open');
+      const content = btn.nextElementSibling;
+      if (content && content.classList.contains('collapse-content')) {
+        content.classList.toggle('show');
+      }
+    }
+
+    // Botão topo
+    window.addEventListener('scroll', () => {
+      const btn = document.querySelector('.btn-topo');
+      if (window.pageYOffset > 300) {
+        btn.classList.add('show');
+      } else {
+        btn.classList.remove('show');
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Imprimir
+    function imprimirPagina() {
+      window.print();
+    }
+
+    // Tema escuro/claro
+    function alternarTema() {
+      const body = document.body;
+      const isDark = body.style.backgroundColor === 'rgb(30, 30, 30)';
+
+      if (isDark) {
+        body.style.backgroundColor = '#f5f5f5';
+        body.style.color = '#333';
+        localStorage.setItem('tema', 'claro');
+      } else {
+        body.style.backgroundColor = '#1e1e1e';
+        body.style.color = '#e0e0e0';
+        localStorage.setItem('tema', 'escuro');
+      }
+
+      document.querySelectorAll('.section, .toolbar, .references').forEach(el => {
+        if (isDark) {
+          el.style.backgroundColor = 'white';
+          el.style.color = '#333';
+          el.style.borderColor = '#ddd';
+        } else {
+          el.style.backgroundColor = '#2a2a2a';
+          el.style.color = '#e0e0e0';
+          el.style.borderColor = '#444';
+        }
+      });
+
+      document.querySelectorAll('table').forEach(table => {
+        if (isDark) {
+          table.style.backgroundColor = 'white';
+          table.style.borderColor = '#ddd';
+        } else {
+          table.style.backgroundColor = '#1a1a1a';
+          table.style.borderColor = '#444';
+        }
+      });
+    }
+
+    // Carregar tema salvo
+    window.addEventListener('load', () => {
+      const tema = localStorage.getItem('tema');
+      if (tema === 'escuro') {
+        alternarTema();
+      }
+      // Iniciar primeira seção
+      mostrarSecao('sec1');
+    });
+  </script>
+</body>
+</html>
